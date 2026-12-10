@@ -1,0 +1,24 @@
+# Python 3.12. Versions are pinned to the environment the project was built and tested with.
+# Install with:  pip install -r requirements.txt
+
+# Machine learning
+tensorflow==2.21.0
+keras==3.15.1
+numpy==2.5.4
+scikit-learn==1.9.1
+
+# Images and charts
+pillow==13.0.0
+matplotlib==3.11.2
+
+# Building the combined dataset (src/build_dataset.py) and resource measurements
+imagehash==4.3.2
+huggingface_hub==2.6.0
+psutil==7.2.2
+
+# Web interface
+flask==3.1.3
+
+# Notebook building and testing
+nbformat==5.11.1
+pytest==9.2.0

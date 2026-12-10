@@ -1,0 +1,65 @@
+{
+  "method": "Wilson score intervals for accuracies; macro F1 interval by bootstrap (5,000 resamples of the test confusion matrix, seed 42)",
+  "v2_test_accuracy": {
+    "value": 86.4,
+    "ci95": [
+      84.3,
+      88.3
+    ]
+  },
+  "v2_macro_f1": {
+    "value": 0.864,
+    "ci95": [
+      0.844,
+      0.883
+    ]
+  },
+  "v2_realwaste_accuracy": {
+    "value": 79.96,
+    "n": 449,
+    "ci95": [
+      76.0,
+      83.4
+    ]
+  },
+  "v1_realwaste_accuracy": {
+    "value": 44.32,
+    "n": 449,
+    "ci95": [
+      39.8,
+      48.9
+    ]
+  },
+  "v1_non_trashnet_accuracy": {
+    "value": 53.4,
+    "n": 890,
+    "ci95": [
+      50.1,
+      56.6
+    ]
+  },
+  "v2_non_trashnet_accuracy": {
+    "value": 87.3,
+    "n": 890,
+    "ci95": [
+      85.0,
+      89.3
+    ]
+  },
+  "scratch_cnn_accuracy": {
+    "value": 43.6,
+    "n": 1170,
+    "ci95": [
+      40.8,
+      46.4
+    ]
+  },
+  "v1_trashnet_test_accuracy": {
+    "value": 86.8,
+    "n": 380,
+    "ci95": [
+      83.1,
+      89.9
+    ]
+  }
+}

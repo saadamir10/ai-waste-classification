@@ -1,0 +1,95 @@
+{
+  "dataset": "combined",
+  "model_path": "models/combined/waste_classifier.keras",
+  "model_file_mb": 23.33,
+  "parameters": {
+    "total": 2265670,
+    "trainable_stage1_head_only": 7686,
+    "trainable_stage2_after_unfreezing": 1847302,
+    "fine_tune_layers": 54
+  },
+  "model_loading": {
+    "seconds": 0.67,
+    "process_ram_before_mb": 346.7,
+    "process_ram_after_mb": 390.4,
+    "ram_added_mb": 43.8
+  },
+  "preprocessing_ms_per_image": 1.34,
+  "single_image_latency_ms": {
+    "runs": 200,
+    "warm_up_runs": 10,
+    "batch_size": 1,
+    "mean": 11.99,
+    "median": 12.14,
+    "p95": 14.18,
+    "min": 10.03,
+    "max": 14.91
+  },
+  "batch_throughput": {
+    "batch_size": 32,
+    "images_processed": 640,
+    "images_per_second": 91.0,
+    "ms_per_image": 10.99
+  },
+  "during_inference": {
+    "process_ram_mb": {
+      "mean": 777.82,
+      "peak": 960.8
+    },
+    "process_cpu_percent_of_machine": {
+      "mean": 62.47,
+      "peak": 95.8
+    },
+    "process_cpu_cores_used": {
+      "mean": 7.5,
+      "peak": 11.5
+    },
+    "system_cpu_percent": {
+      "mean": 68.19,
+      "peak": 99.5
+    }
+  },
+  "whole_benchmark": {
+    "total_time_s": 12.2,
+    "n_samples": 46,
+    "sample_interval_s": 0.25,
+    "process_ram_mb": {
+      "mean": 760.71,
+      "peak": 960.8
+    },
+    "process_cpu_percent_of_machine": {
+      "mean": 60.11,
+      "peak": 95.8
+    },
+    "process_cpu_cores_used": {
+      "mean": 7.21,
+      "peak": 11.5
+    },
+    "system_ram_percent": {
+      "mean": 36.0,
+      "peak": 37.2
+    },
+    "system_cpu_percent": {
+      "mean": 65.4,
+      "peak": 99.5
+    },
+    "events": [
+      {
+        "label": "inference starts",
+        "time_s": 0.67
+      }
+    ]
+  },
+  "machine": {
+    "cpu_model": "AMD Ryzen 5 5600 6-Core Processor",
+    "physical_cores": 6,
+    "logical_cores": 12,
+    "total_ram_gb": 15.9,
+    "gpu_used": false,
+    "os": "Windows 11 (10.0.26300)",
+    "python_version": "3.12.10",
+    "tensorflow_version": "2.21.0",
+    "keras_version": "3.15.1"
+  },
+  "tensorflow_threads": "default (TensorFlow uses all available cores)"
+}

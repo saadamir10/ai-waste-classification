@@ -1,0 +1,30 @@
+# Dataset: downloaded automatically by src/data.py, too large for the repository
+data/
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Archives and other large files
+*.zip
+*.part
+*.tar.gz
+*.h5
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Note: models/ and results/ are deliberately NOT ignored. The trained model
+# and the evaluation results are deliverables of the project.

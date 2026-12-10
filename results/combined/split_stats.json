@@ -1,0 +1,61 @@
+{
+  "source": "data/combined (src/build_dataset.py)",
+  "seed": 42,
+  "split_fractions": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "total_images": 7800,
+  "class_counts": {
+    "cardboard": 1300,
+    "glass": 1300,
+    "metal": 1300,
+    "paper": 1300,
+    "plastic": 1300,
+    "trash": 1300
+  },
+  "class_percentages": {
+    "cardboard": 16.67,
+    "glass": 16.67,
+    "metal": 16.67,
+    "paper": 16.67,
+    "plastic": 16.67,
+    "trash": 16.67
+  },
+  "splits": {
+    "train": {
+      "total": 5460,
+      "per_class": {
+        "cardboard": 910,
+        "glass": 910,
+        "metal": 910,
+        "paper": 910,
+        "plastic": 910,
+        "trash": 910
+      }
+    },
+    "val": {
+      "total": 1170,
+      "per_class": {
+        "cardboard": 195,
+        "glass": 195,
+        "metal": 195,
+        "paper": 195,
+        "plastic": 195,
+        "trash": 195
+      }
+    },
+    "test": {
+      "total": 1170,
+      "per_class": {
+        "cardboard": 195,
+        "glass": 195,
+        "metal": 195,
+        "paper": 195,
+        "plastic": 195,
+        "trash": 195
+      }
+    }
+  }
+}

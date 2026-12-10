@@ -1,0 +1,304 @@
+{
+  "class_cap": 1300,
+  "duplicate_rule": "perceptual hash (pHash, 64 bits), Hamming distance <= 4, compared across all sources; matches between different classes count as label conflicts only if 16x16 colour thumbnails also agree (mean difference <= 8 of 255)",
+  "source_priority": [
+    "trashnet",
+    "realwaste",
+    "garbage12"
+  ],
+  "seed": 42,
+  "image_format": "JPEG quality 90, longer side at most 384 px",
+  "per_class": {
+    "cardboard": {
+      "sources": {
+        "trashnet": {
+          "found": 403,
+          "unreadable": 0,
+          "duplicates_removed": 2,
+          "conflicts_removed": 0,
+          "after_dedupe": 401,
+          "final": 388
+        },
+        "realwaste": {
+          "found": 461,
+          "unreadable": 0,
+          "duplicates_removed": 0,
+          "conflicts_removed": 0,
+          "after_dedupe": 461,
+          "final": 445
+        },
+        "garbage12": {
+          "found": 891,
+          "unreadable": 0,
+          "duplicates_removed": 408,
+          "conflicts_removed": 0,
+          "after_dedupe": 483,
+          "final": 467
+        }
+      },
+      "total": {
+        "found": 1755,
+        "unreadable": 0,
+        "duplicates_removed": 410,
+        "conflicts_removed": 0,
+        "after_dedupe": 1345,
+        "final": 1300
+      }
+    },
+    "glass": {
+      "sources": {
+        "trashnet": {
+          "found": 501,
+          "unreadable": 0,
+          "duplicates_removed": 0,
+          "conflicts_removed": 3,
+          "after_dedupe": 498,
+          "final": 270
+        },
+        "realwaste": {
+          "found": 420,
+          "unreadable": 0,
+          "duplicates_removed": 0,
+          "conflicts_removed": 0,
+          "after_dedupe": 420,
+          "final": 227
+        },
+        "garbage12": {
+          "found": 2016,
+          "unreadable": 0,
+          "duplicates_removed": 531,
+          "conflicts_removed": 1,
+          "after_dedupe": 1484,
+          "final": 803
+        }
+      },
+      "total": {
+        "found": 2937,
+        "unreadable": 0,
+        "duplicates_removed": 531,
+        "conflicts_removed": 4,
+        "after_dedupe": 2402,
+        "final": 1300
+      }
+    },
+    "metal": {
+      "sources": {
+        "trashnet": {
+          "found": 410,
+          "unreadable": 0,
+          "duplicates_removed": 2,
+          "conflicts_removed": 1,
+          "after_dedupe": 407,
+          "final": 342
+        },
+        "realwaste": {
+          "found": 790,
+          "unreadable": 0,
+          "duplicates_removed": 1,
+          "conflicts_removed": 0,
+          "after_dedupe": 789,
+          "final": 662
+        },
+        "garbage12": {
+          "found": 769,
+          "unreadable": 0,
+          "duplicates_removed": 416,
+          "conflicts_removed": 1,
+          "after_dedupe": 352,
+          "final": 296
+        }
+      },
+      "total": {
+        "found": 1969,
+        "unreadable": 0,
+        "duplicates_removed": 419,
+        "conflicts_removed": 2,
+        "after_dedupe": 1548,
+        "final": 1300
+      }
+    },
+    "paper": {
+      "sources": {
+        "trashnet": {
+          "found": 594,
+          "unreadable": 0,
+          "duplicates_removed": 19,
+          "conflicts_removed": 0,
+          "after_dedupe": 575,
+          "final": 488
+        },
+        "realwaste": {
+          "found": 500,
+          "unreadable": 0,
+          "duplicates_removed": 0,
+          "conflicts_removed": 0,
+          "after_dedupe": 500,
+          "final": 425
+        },
+        "garbage12": {
+          "found": 1050,
+          "unreadable": 0,
+          "duplicates_removed": 594,
+          "conflicts_removed": 0,
+          "after_dedupe": 456,
+          "final": 387
+        }
+      },
+      "total": {
+        "found": 2144,
+        "unreadable": 0,
+        "duplicates_removed": 613,
+        "conflicts_removed": 0,
+        "after_dedupe": 1531,
+        "final": 1300
+      }
+    },
+    "plastic": {
+      "sources": {
+        "trashnet": {
+          "found": 482,
+          "unreadable": 0,
+          "duplicates_removed": 0,
+          "conflicts_removed": 2,
+          "after_dedupe": 480,
+          "final": 351
+        },
+        "realwaste": {
+          "found": 921,
+          "unreadable": 0,
+          "duplicates_removed": 4,
+          "conflicts_removed": 0,
+          "after_dedupe": 917,
+          "final": 670
+        },
+        "garbage12": {
+          "found": 865,
+          "unreadable": 0,
+          "duplicates_removed": 482,
+          "conflicts_removed": 2,
+          "after_dedupe": 381,
+          "final": 279
+        }
+      },
+      "total": {
+        "found": 2268,
+        "unreadable": 0,
+        "duplicates_removed": 486,
+        "conflicts_removed": 4,
+        "after_dedupe": 1778,
+        "final": 1300
+      }
+    },
+    "trash": {
+      "sources": {
+        "trashnet": {
+          "found": 137,
+          "unreadable": 0,
+          "duplicates_removed": 0,
+          "conflicts_removed": 0,
+          "after_dedupe": 137,
+          "final": 137
+        },
+        "realwaste": {
+          "found": 495,
+          "unreadable": 0,
+          "duplicates_removed": 1,
+          "conflicts_removed": 0,
+          "after_dedupe": 494,
+          "final": 494
+        },
+        "garbage12": {
+          "found": 697,
+          "unreadable": 0,
+          "duplicates_removed": 26,
+          "conflicts_removed": 1,
+          "after_dedupe": 670,
+          "final": 669
+        }
+      },
+      "total": {
+        "found": 1329,
+        "unreadable": 0,
+        "duplicates_removed": 27,
+        "conflicts_removed": 1,
+        "after_dedupe": 1301,
+        "final": 1300
+      }
+    }
+  },
+  "totals": {
+    "found": 12402,
+    "unreadable": 0,
+    "duplicates_removed": 2486,
+    "conflicts_removed": 11,
+    "after_dedupe": 9905,
+    "final": 7800
+  },
+  "left_out_categories": {
+    "trashnet": {},
+    "realwaste": {
+      "Food Organics": 411,
+      "Textile Trash": 318,
+      "Vegetation": 436
+    },
+    "garbage12": {
+      "battery": 945,
+      "biological": 985,
+      "clothes": 5325,
+      "shoes": 1977
+    }
+  },
+  "sources": {
+    "trashnet": {
+      "title": "TrashNet (resized), Thung and Yang (2016)",
+      "licence": "MIT",
+      "url": "https://github.com/garythung/trashnet",
+      "class_mapping": {
+        "cardboard": "cardboard",
+        "glass": "glass",
+        "metal": "metal",
+        "paper": "paper",
+        "plastic": "plastic",
+        "trash": "trash"
+      },
+      "download_mb": 42.8
+    },
+    "realwaste": {
+      "title": "RealWaste, Single and Lim (2023)",
+      "licence": "CC BY 4.0 (DOI 10.24432/C5SS4G)",
+      "url": "https://archive.ics.uci.edu/dataset/908/realwaste (mirror: https://huggingface.co/datasets/shahzaibvohra/realwaste)",
+      "class_mapping": {
+        "cardboard": "cardboard",
+        "glass": "glass",
+        "metal": "metal",
+        "paper": "paper",
+        "plastic": "plastic",
+        "miscellaneous trash": "trash",
+        "food organics": null,
+        "vegetation": null,
+        "textile trash": null
+      },
+      "download_mb": 688.5
+    },
+    "garbage12": {
+      "title": "Garbage Classification (12 classes), Hugging Face mirror",
+      "licence": "not stated by the mirror",
+      "url": "https://huggingface.co/datasets/UdaraChamidu/Garbage-Classification-with-12-classes",
+      "class_mapping": {
+        "cardboard": "cardboard",
+        "brown glass": "glass",
+        "green glass": "glass",
+        "white glass": "glass",
+        "metal": "metal",
+        "paper": "paper",
+        "plastic": "plastic",
+        "trash": "trash",
+        "battery": null,
+        "biological": null,
+        "clothes": null,
+        "shoes": null
+      },
+      "download_mb": 251.2
+    }
+  }
+}

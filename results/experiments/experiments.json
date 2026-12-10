@@ -1,0 +1,80 @@
+{
+  "test_images_per_source": {
+    "trashnet": 280,
+    "realwaste": 449,
+    "garbage12": 441
+  },
+  "v2_combined_model": {
+    "overall": {
+      "n": 1170,
+      "accuracy": 0.8641,
+      "macro_f1": 0.8644
+    },
+    "per_source": {
+      "trashnet": {
+        "n": 280,
+        "accuracy": 0.8357,
+        "macro_f1": 0.7801
+      },
+      "realwaste": {
+        "n": 449,
+        "accuracy": 0.7996,
+        "macro_f1": 0.799
+      },
+      "garbage12": {
+        "n": 441,
+        "accuracy": 0.9478,
+        "macro_f1": 0.939
+      }
+    }
+  },
+  "v1_vs_v2_on_non_trashnet_test_images": {
+    "v1_trashnet_model": {
+      "overall": {
+        "n": 890,
+        "accuracy": 0.5337,
+        "macro_f1": 0.5441
+      },
+      "per_source": {
+        "realwaste": {
+          "n": 449,
+          "accuracy": 0.4432,
+          "macro_f1": 0.4207
+        },
+        "garbage12": {
+          "n": 441,
+          "accuracy": 0.6259,
+          "macro_f1": 0.607
+        }
+      }
+    },
+    "v2_combined_model": {
+      "overall": {
+        "n": 890,
+        "accuracy": 0.873,
+        "macro_f1": 0.8731
+      },
+      "per_source": {
+        "realwaste": {
+          "n": 449,
+          "accuracy": 0.7996,
+          "macro_f1": 0.799
+        },
+        "garbage12": {
+          "n": 441,
+          "accuracy": 0.9478,
+          "macro_f1": 0.939
+        }
+      }
+    }
+  },
+  "scratch_cnn_baseline": {
+    "n": 1170,
+    "accuracy": 0.4359,
+    "macro_f1": 0.4137,
+    "epochs_run": 8,
+    "train_minutes": 8.4,
+    "parameters": 243014,
+    "input_size": 128
+  }
+}

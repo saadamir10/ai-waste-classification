@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Classify waste · Waste Classifier{% endblock %}
+
+{% block content %}
+<section class="intro">
+  <h1>Which bin does it go in?</h1>
+  <p class="lead">
+    Upload or take a photo of a single item of waste. The model predicts which
+    material it is made of and suggests how to dispose of it.
+  </p>
+  <ul class="class-chips" aria-label="Materials the model can recognise">
+    {% for name in class_names %}
+    <li>{{ name|capitalize }}</li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% if not model_ready %}
+<div class="notice notice-error" role="alert">
+  <p class="notice-title">Model not trained yet</p>
+  <p>{{ model_missing_message }} Once training has finished, reload this page.</p>
+</div>
+{% endif %}
+
+<noscript>
+  <div class="notice notice-warning">
+    <p>This page needs JavaScript to send photos to the classifier. Please enable it and reload the page.</p>
+  </div>
+</noscript>
+
+<div class="classifier">
+  <section class="card" aria-labelledby="upload-heading">
+    <h2 id="upload-heading"><span class="step-number" aria-hidden="true">1</span> Choose a photo</h2>
+
+    <form id="upload-form" action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data"
+          data-max-bytes="{{ max_upload_bytes }}" data-max-mb="{{ max_upload_mb }}"
+          data-allowed-extensions="{{ allowed_extensions|join(',') }}">
+
+      <div class="dropzone" id="dropzone">
+        <input class="visually-hidden" type="file" id="file-input" name="image"
+               accept="{% for ext in allowed_extensions %}.{{ ext }},{% endfor %}image/jpeg,image/png,image/webp,image/bmp"
+               aria-describedby="file-hint">
+        <label class="dropzone-label" for="file-input">
+          <svg class="dropzone-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"
+                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="dropzone-title">Drag and drop a photo here</span>
+          <span class="dropzone-text">or <span class="link-text">browse your files</span></span>
+          <span class="dropzone-hint" id="file-hint">
+            {% for ext in allowed_extensions %}{{ ext|upper }}{% if not loop.last %}, {% endif %}{% endfor %}
+            · up to {{ max_upload_mb }} MB
+          </span>
+        </label>
+      </div>
+
+      {# Only shown on touch-screen devices; opens the rear camera directly. #}
+      <div class="camera-option">
+        <input class="visually-hidden" type="file" id="camera-input" accept="image/*" capture="environment">
+        <label class="btn btn-secondary" for="camera-input">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          Take a photo
+        </label>
+      </div>
+
+      <figure class="preview" id="preview" hidden>
+        <img id="preview-image" src="" alt="">
+        <figcaption id="preview-caption"></figcaption>
+      </figure>
+
+      <p class="notice notice-error" id="form-error" role="alert" hidden></p>
+
+      <div class="explain-option">
+        <input type="checkbox" id="explain-toggle" name="explain" value="1" checked
+               aria-describedby="explain-hint">
+        <label for="explain-toggle">Show what the model looked at</label>
+        <p class="small muted" id="explain-hint">Adds a heat map of the parts of the photo
+          that influenced the prediction most (Grad-CAM).</p>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit" id="classify-button" disabled>Classify</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card result-card" id="result-card" aria-labelledby="result-heading">
+    <h2 id="result-heading"><span class="step-number" aria-hidden="true">2</span> Result</h2>
+
+    <div class="result-placeholder" id="result-placeholder">
+      <p>Your prediction will appear here once you have chosen a photo and pressed <strong>Classify</strong>.</p>
+      <p class="small">For the best results, photograph one item on its own against a plain background.</p>
+    </div>
+
+    <div id="result-content" hidden>
+      <p class="result-label">Predicted material</p>
+      <p class="result-class" id="result-class" tabindex="-1"></p>
+      <p class="result-confidence"><span id="result-confidence"></span> confidence</p>
+
+      <div class="notice notice-warning" id="low-confidence" hidden>
+        <p class="notice-title">Low confidence — the model isn't sure</p>
+        <p>Its best guess is below {{ threshold_percent }}%, so treat this result with caution.
+          Try a clearer photo of a single item, in good light, against a plain background.</p>
+      </div>
+
+      <div class="explanation" id="explanation" hidden>
+        <h3>What the model looked at</h3>
+        <div class="explanation-images">
+          <figure>
+            <img id="explanation-photo" src="" alt="">
+            <figcaption>Your photo, as the model sees it</figcaption>
+          </figure>
+          <figure>
+            <img id="explanation-heatmap" src="" alt="">
+            <figcaption>Heat map</figcaption>
+          </figure>
+        </div>
+        <p class="small" id="explanation-caption">Red areas influenced the prediction most; blue areas the least.</p>
+      </div>
+      <p class="small muted" id="explanation-unavailable" hidden>The heat map could not be created for this photo.</p>
+
+      <div class="tip">
+        <h3>How to dispose of it</h3>
+        <p id="result-tip"></p>
+        <p class="small">Recycling rules vary between councils, so check your local guidance.</p>
+      </div>
+
+      <h3>Probability for each class</h3>
+      <ul class="probability-list" id="probability-list"></ul>
+
+      <p class="small muted">Model inference time: <span id="result-time"></span></p>
+    </div>
+
+    <p class="visually-hidden" id="status-message" role="status"></p>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='main.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,14 @@
+{
+  "dataset": "combined",
+  "model": "models/combined/waste_classifier.keras",
+  "target_layer": "mobilenetv2_base",
+  "device": "CPU",
+  "runs": 20,
+  "mean_ms": 206.4,
+  "median_ms": 206.8,
+  "min_ms": 194.4,
+  "max_ms": 235.9,
+  "note": "Time per image for one Grad-CAM map (forward pass + gradient), measured after one warm-up call, batch size 1.",
+  "tensorflow_version": "2.21.0",
+  "measured_on": "2026-12-08 23:49"
+}

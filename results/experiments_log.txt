@@ -1,0 +1,116 @@
+﻿python.exe : WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+At line:1 char:385
++ ... _LEVEL='2'; & '..\.venv\Scripts\python.exe' src\experiments.py *> res ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: All lo...itten to STDERR:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+I0000 00:00:1796753844.478953    4596 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796753846.098337    4596 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if 
+CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+G:\sir huzefa final\.venv\Lib\site-packages\keras\src\trainers\epoch_iterator.py:74: UserWarning: `shuffle=True` was 
+passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already 
+be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/25
+171/171 - 68s - 399ms/step - accuracy: 0.4222 - loss: 1.5520 - val_accuracy: 0.1752 - val_loss: 1.9207
+Epoch 2/25
+171/171 - 65s - 378ms/step - accuracy: 0.4762 - loss: 1.3929 - val_accuracy: 0.2162 - val_loss: 1.8179
+Epoch 3/25
+171/171 - 65s - 379ms/step - accuracy: 0.5200 - loss: 1.2861 - val_accuracy: 0.4359 - val_loss: 1.4333
+Epoch 4/25
+171/171 - 64s - 373ms/step - accuracy: 0.5465 - loss: 1.2301 - val_accuracy: 0.3325 - val_loss: 1.9278
+Epoch 5/25
+171/171 - 61s - 358ms/step - accuracy: 0.5581 - loss: 1.1906 - val_accuracy: 0.4316 - val_loss: 1.4903
+Epoch 6/25
+171/171 - 60s - 351ms/step - accuracy: 0.5914 - loss: 1.1204 - val_accuracy: 0.4821 - val_loss: 1.4718
+Epoch 7/25
+171/171 - 60s - 354ms/step - accuracy: 0.6106 - loss: 1.0673 - val_accuracy: 0.4598 - val_loss: 1.6989
+Epoch 8/25
+171/171 - 60s - 353ms/step - accuracy: 0.6227 - loss: 1.0389 - val_accuracy: 0.3915 - val_loss: 1.7587
+{
+  "test_images_per_source": {
+    "trashnet": 280,
+    "realwaste": 449,
+    "garbage12": 441
+  },
+  "v2_combined_model": {
+    "overall": {
+      "n": 1170,
+      "accuracy": 0.8641,
+      "macro_f1": 0.8644
+    },
+    "per_source": {
+      "trashnet": {
+        "n": 280,
+        "accuracy": 0.8357,
+        "macro_f1": 0.7801
+      },
+      "realwaste": {
+        "n": 449,
+        "accuracy": 0.7996,
+        "macro_f1": 0.799
+      },
+      "garbage12": {
+        "n": 441,
+        "accuracy": 0.9478,
+        "macro_f1": 0.939
+      }
+    }
+  },
+  "v1_vs_v2_on_non_trashnet_test_images": {
+    "v1_trashnet_model": {
+      "overall": {
+        "n": 890,
+        "accuracy": 0.5337,
+        "macro_f1": 0.5441
+      },
+      "per_source": {
+        "realwaste": {
+          "n": 449,
+          "accuracy": 0.4432,
+          "macro_f1": 0.4207
+        },
+        "garbage12": {
+          "n": 441,
+          "accuracy": 0.6259,
+          "macro_f1": 0.607
+        }
+      }
+    },
+    "v2_combined_model": {
+      "overall": {
+        "n": 890,
+        "accuracy": 0.873,
+        "macro_f1": 0.8731
+      },
+      "per_source": {
+        "realwaste": {
+          "n": 449,
+          "accuracy": 0.7996,
+          "macro_f1": 0.799
+        },
+        "garbage12": {
+          "n": 441,
+          "accuracy": 0.9478,
+          "macro_f1": 0.939
+        }
+      }
+    }
+  },
+  "scratch_cnn_baseline": {
+    "n": 1170,
+    "accuracy": 0.4359,
+    "macro_f1": 0.4137,
+    "epochs_run": 8,
+    "train_minutes": 8.4,
+    "parameters": 243014,
+    "input_size": 128
+  }
+}

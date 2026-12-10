@@ -1,0 +1,14 @@
+Classification report - held-out test set (1170 images)
+
+              precision    recall  f1-score   support
+
+   cardboard     0.9171    0.9077    0.9124       195
+       glass     0.9253    0.8256    0.8726       195
+       metal     0.8095    0.8718    0.8395       195
+       paper     0.8641    0.9128    0.8878       195
+     plastic     0.7980    0.8103    0.8041       195
+       trash     0.8836    0.8564    0.8698       195
+
+    accuracy                         0.8641      1170
+   macro avg     0.8663    0.8641    0.8644      1170
+weighted avg     0.8663    0.8641    0.8644      1170

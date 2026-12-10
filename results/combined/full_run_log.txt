@@ -1,0 +1,238 @@
+﻿Started 12/08/2026 22:18:13
+python.exe : WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+At line:1 char:501
++ ... Out-File $log; & $vp src\train.py --dataset combined *>> $log; if ($L ...
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: All lo...itten to STDERR:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+I0000 00:00:1796750301.189694   10808 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796750325.389583   10808 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if 
+CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+
+======================================================================
+Preparing data (combined dataset)
+======================================================================
+Training images:   5460
+Validation images: 1170
+Test images:       1170 (held out, used by evaluate.py)
+Class weights (balanced):
+  cardboard  1.000
+  glass      1.000
+  metal      1.000
+  paper      1.000
+  plastic    1.000
+  trash      1.000
+Hardware: CPU (local) | TensorFlow 2.21.0 | Keras 3.15.1
+
+======================================================================
+Stage 1: frozen MobileNetV2 base, Adam lr=0.001, up to 20 epochs
+======================================================================
+Trainable parameters: 7,686
+Epoch 1/20
+171/171 - 165s - 964ms/step - accuracy: 0.5705 - loss: 1.1419 - val_accuracy: 0.7410 - val_loss: 0.7420 - learning_rate: 0.0010
+Epoch 2/20
+171/171 - 80s - 466ms/step - accuracy: 0.7163 - loss: 0.7914 - val_accuracy: 0.7598 - val_loss: 0.6658 - learning_rate: 0.0010
+Epoch 3/20
+171/171 - 81s - 471ms/step - accuracy: 0.7527 - loss: 0.7079 - val_accuracy: 0.7761 - val_loss: 0.6198 - learning_rate: 0.0010
+Epoch 4/20
+171/171 - 80s - 465ms/step - accuracy: 0.7639 - loss: 0.6747 - val_accuracy: 0.7778 - val_loss: 0.5985 - learning_rate: 0.0010
+Epoch 5/20
+171/171 - 81s - 474ms/step - accuracy: 0.7615 - loss: 0.6551 - val_accuracy: 0.7735 - val_loss: 0.6099 - learning_rate: 0.0010
+Epoch 6/20
+171/171 - 81s - 476ms/step - accuracy: 0.7764 - loss: 0.6276 - val_accuracy: 0.7744 - val_loss: 0.5655 - learning_rate: 0.0010
+Epoch 7/20
+171/171 - 78s - 455ms/step - accuracy: 0.7696 - loss: 0.6159 - val_accuracy: 0.7838 - val_loss: 0.5486 - learning_rate: 0.0010
+Epoch 8/20
+171/171 - 77s - 452ms/step - accuracy: 0.7815 - loss: 0.6149 - val_accuracy: 0.7855 - val_loss: 0.5471 - learning_rate: 0.0010
+Epoch 9/20
+171/171 - 77s - 449ms/step - accuracy: 0.7795 - loss: 0.6077 - val_accuracy: 0.7872 - val_loss: 0.5603 - learning_rate: 0.0010
+Epoch 10/20
+
+Epoch 10: ReduceLROnPlateau reducing learning rate to 0.00020000000949949026.
+171/171 - 77s - 448ms/step - accuracy: 0.7965 - loss: 0.5689 - val_accuracy: 0.7940 - val_loss: 0.5518 - learning_rate: 0.0010
+Epoch 11/20
+171/171 - 77s - 451ms/step - accuracy: 0.7910 - loss: 0.5822 - val_accuracy: 0.7957 - val_loss: 0.5359 - learning_rate: 2.0000e-04
+Epoch 12/20
+171/171 - 77s - 453ms/step - accuracy: 0.7996 - loss: 0.5641 - val_accuracy: 0.7966 - val_loss: 0.5303 - learning_rate: 2.0000e-04
+Epoch 13/20
+171/171 - 77s - 450ms/step - accuracy: 0.7973 - loss: 0.5627 - val_accuracy: 0.7949 - val_loss: 0.5352 - learning_rate: 2.0000e-04
+Epoch 14/20
+171/171 - 77s - 450ms/step - accuracy: 0.7980 - loss: 0.5532 - val_accuracy: 0.8009 - val_loss: 0.5269 - learning_rate: 2.0000e-04
+Epoch 15/20
+171/171 - 77s - 448ms/step - accuracy: 0.8022 - loss: 0.5467 - val_accuracy: 0.7991 - val_loss: 0.5298 - learning_rate: 2.0000e-04
+Epoch 16/20
+171/171 - 77s - 449ms/step - accuracy: 0.7938 - loss: 0.5703 - val_accuracy: 0.8026 - val_loss: 0.5236 - learning_rate: 2.0000e-04
+Epoch 17/20
+171/171 - 77s - 450ms/step - accuracy: 0.8016 - loss: 0.5488 - val_accuracy: 0.7966 - val_loss: 0.5292 - learning_rate: 2.0000e-04
+Epoch 18/20
+
+Epoch 18: ReduceLROnPlateau reducing learning rate to 4.0000001899898055e-05.
+171/171 - 77s - 448ms/step - accuracy: 0.8031 - loss: 0.5465 - val_accuracy: 0.7991 - val_loss: 0.5269 - learning_rate: 2.0000e-04
+Epoch 19/20
+171/171 - 77s - 451ms/step - accuracy: 0.8112 - loss: 0.5282 - val_accuracy: 0.8000 - val_loss: 0.5206 - learning_rate: 4.0000e-05
+Epoch 20/20
+171/171 - 78s - 453ms/step - accuracy: 0.8092 - loss: 0.5306 - val_accuracy: 0.8000 - val_loss: 0.5217 - learning_rate: 4.0000e-05
+Restoring model weights from the end of the best epoch: 19.
+Stage 1 finished: 20 epochs in 27.4 min, best val_loss 0.5206
+
+======================================================================
+Stage 2: fine-tuning top 54 base layers, Adam lr=1e-05, up to 30 epochs
+======================================================================
+Unfrozen base layers (BatchNorm kept frozen): 36
+Trainable parameters: 1,847,302
+Epoch 21/50
+171/171 - 93s - 544ms/step - accuracy: 0.8018 - loss: 0.5426 - val_accuracy: 0.8026 - val_loss: 0.5208 - learning_rate: 1.0000e-05
+Epoch 22/50
+171/171 - 88s - 516ms/step - accuracy: 0.8185 - loss: 0.5032 - val_accuracy: 0.8145 - val_loss: 0.5043 - learning_rate: 1.0000e-05
+Epoch 23/50
+171/171 - 89s - 518ms/step - accuracy: 0.8333 - loss: 0.4666 - val_accuracy: 0.8154 - val_loss: 0.4764 - learning_rate: 1.0000e-05
+Epoch 24/50
+171/171 - 89s - 522ms/step - accuracy: 0.8370 - loss: 0.4510 - val_accuracy: 0.8308 - val_loss: 0.4577 - learning_rate: 1.0000e-05
+Epoch 25/50
+171/171 - 88s - 517ms/step - accuracy: 0.8443 - loss: 0.4340 - val_accuracy: 0.8350 - val_loss: 0.4647 - learning_rate: 1.0000e-05
+Epoch 26/50
+171/171 - 88s - 517ms/step - accuracy: 0.8529 - loss: 0.3999 - val_accuracy: 0.8350 - val_loss: 0.4458 - learning_rate: 1.0000e-05
+Epoch 27/50
+171/171 - 88s - 516ms/step - accuracy: 0.8570 - loss: 0.3902 - val_accuracy: 0.8333 - val_loss: 0.4405 - learning_rate: 1.0000e-05
+Epoch 28/50
+171/171 - 88s - 516ms/step - accuracy: 0.8674 - loss: 0.3666 - val_accuracy: 0.8427 - val_loss: 0.4268 - learning_rate: 1.0000e-05
+Epoch 29/50
+171/171 - 88s - 516ms/step - accuracy: 0.8648 - loss: 0.3678 - val_accuracy: 0.8393 - val_loss: 0.4375 - learning_rate: 1.0000e-05
+Epoch 30/50
+171/171 - 89s - 520ms/step - accuracy: 0.8810 - loss: 0.3347 - val_accuracy: 0.8350 - val_loss: 0.4263 - learning_rate: 1.0000e-05
+Epoch 31/50
+171/171 - 88s - 514ms/step - accuracy: 0.8861 - loss: 0.3280 - val_accuracy: 0.8299 - val_loss: 0.4401 - learning_rate: 1.0000e-05
+Epoch 32/50
+
+Epoch 32: ReduceLROnPlateau reducing learning rate to 1.9999999494757505e-06.
+171/171 - 88s - 517ms/step - accuracy: 0.8848 - loss: 0.3171 - val_accuracy: 0.8427 - val_loss: 0.4274 - learning_rate: 1.0000e-05
+Epoch 33/50
+171/171 - 88s - 516ms/step - accuracy: 0.9011 - loss: 0.2821 - val_accuracy: 0.8393 - val_loss: 0.4128 - learning_rate: 2.0000e-06
+Epoch 34/50
+171/171 - 88s - 514ms/step - accuracy: 0.9042 - loss: 0.2683 - val_accuracy: 0.8453 - val_loss: 0.4135 - learning_rate: 2.0000e-06
+Epoch 35/50
+171/171 - 88s - 517ms/step - accuracy: 0.9046 - loss: 0.2703 - val_accuracy: 0.8479 - val_loss: 0.4004 - learning_rate: 2.0000e-06
+Epoch 36/50
+171/171 - 88s - 514ms/step - accuracy: 0.9031 - loss: 0.2745 - val_accuracy: 0.8436 - val_loss: 0.4108 - learning_rate: 2.0000e-06
+Epoch 37/50
+
+Epoch 37: ReduceLROnPlateau reducing learning rate to 3.999999989900971e-07.
+171/171 - 88s - 514ms/step - accuracy: 0.9011 - loss: 0.2756 - val_accuracy: 0.8453 - val_loss: 0.4054 - learning_rate: 2.0000e-06
+Epoch 38/50
+171/171 - 88s - 515ms/step - accuracy: 0.9027 - loss: 0.2694 - val_accuracy: 0.8538 - val_loss: 0.4029 - learning_rate: 4.0000e-07
+Epoch 39/50
+
+Epoch 39: ReduceLROnPlateau reducing learning rate to 1e-07.
+171/171 - 88s - 515ms/step - accuracy: 0.9037 - loss: 0.2583 - val_accuracy: 0.8470 - val_loss: 0.4018 - learning_rate: 4.0000e-07
+Epoch 40/50
+171/171 - 89s - 518ms/step - accuracy: 0.9130 - loss: 0.2538 - val_accuracy: 0.8479 - val_loss: 0.4021 - learning_rate: 1.0000e-07
+Epoch 40: early stopping
+Restoring model weights from the end of the best epoch: 35.
+Stage 2 finished: 20 epochs in 29.5 min, best val_loss 0.4004
+
+======================================================================
+Training complete
+======================================================================
+Total training time: 57.0 min on CPU (local)
+Saved model is from epoch 35: val_loss 0.4004, val_accuracy 84.79%
+Peak RAM 2.80 GB, mean CPU 83% of the machine
+Model saved to:       G:\sir huzefa final\WasteClassifier\models\combined\waste_classifier.keras
+Class names saved to: G:\sir huzefa final\WasteClassifier\models\combined\class_names.json
+History saved to:     G:\sir huzefa final\WasteClassifier\results\combined\history.json
+Resources saved to:   G:\sir huzefa final\WasteClassifier\results\combined\resources_training.json
+Next step: python src/evaluate.py --dataset combined
+python.exe : WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+At line:1 char:623
++ ... ; exit 1 }; & $vp src\evaluate.py --dataset combined *>> $log; & $vp  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: All lo...itten to STDERR:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+I0000 00:00:1796753774.058921    7464 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796753775.666501    7464 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if 
+CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+Loading model from G:\sir huzefa final\WasteClassifier\models\combined\waste_classifier.keras
+Evaluating on 1170 held-out test images...
+
+              precision    recall  f1-score   support
+
+   cardboard     0.9171    0.9077    0.9124       195
+       glass     0.9253    0.8256    0.8726       195
+       metal     0.8095    0.8718    0.8395       195
+       paper     0.8641    0.9128    0.8878       195
+     plastic     0.7980    0.8103    0.8041       195
+       trash     0.8836    0.8564    0.8698       195
+
+    accuracy                         0.8641      1170
+   macro avg     0.8663    0.8641    0.8644      1170
+weighted avg     0.8663    0.8641    0.8644      1170
+
+Test accuracy: 86.41%   Test loss: 0.3951
+Macro F1: 0.8644   Weighted F1: 0.8644
+Misclassified test images: 159 of 1170
+
+Results written to G:\sir huzefa final\WasteClassifier\results\combined
+python.exe : WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+At line:1 char:674
++ ... d *>> $log; & $vp src\benchmark.py --dataset combined *>> $log; "Fini ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: All lo...itten to STDERR:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+I0000 00:00:1796753794.534288   13708 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796753796.086875   13708 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if 
+CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+Loading test images...
+Loading the model from G:\sir huzefa final\WasteClassifier\models\combined\waste_classifier.keras
+Timing 200 single-image predictions (after 10 warm-up runs)...
+Timing batches of 32...
+Counting parameters...
+# Resource usage of the combined model
+
+All numbers were measured on this computer: AMD Ryzen 5 5600 6-Core Processor (6 cores, 12 threads) with 15.9 GB of RAM, without a graphics card (GPU), running Windows 11, Python 3.12.10 and TensorFlow 2.21.0.
+
+## The model
+
+- The saved model file is **23.3 MB**.
+- It has **2,265,670 parameters** (about 2.3 million) in total.
+- In stage 1 of training only the new classification head is trained: **7,686** parameters (0.3% of the model).
+- In stage 2 the top 54 layers of MobileNetV2 are unfrozen, so **1,847,302** parameters are trained (81.5% of the model).
+
+## Using the model (classifying photos)
+
+- Loading the model takes **0.7 seconds** and adds about **44 MB** of RAM. While classifying photos the whole program used at most **961 MB** of RAM (including Python and TensorFlow themselves).
+- Classifying **one photo** takes **12.0 ms** on average (median 12.1 ms; 95% of the 200 runs finished within 14.2 ms). That is roughly 83 photos per second, one at a time - fast enough to feel instant in the web app.
+- Reading and resizing the photo first adds about 1.3 ms, so from photo file to answer takes about 13 ms.
+- In **batches of 32** the computer classifies about **91 photos per second** (11.0 ms per photo).
+- While predicting, the program used on average 62% of the whole processor (about 7.5 cores' worth of work), with a peak of 96%.
+
+## Training
+
+- Training on 5,460 images took **57.1 minutes** in total.
+- An epoch took on average 82 s in stage 1 (frozen base) and 88 s in stage 2 (fine-tuning).
+- The training program used at most **2.8 GB** of RAM (on average 2.7 GB).
+- It kept the processor busy: on average 83% of all cores, peaking at 99%. No GPU was needed.
+- See resources_training.png for RAM and CPU over time.
+
+Written: G:\sir huzefa final\WasteClassifier\results\combined\resources_inference.json
+         G:\sir huzefa final\WasteClassifier\results\combined\resources_summary.md
+Finished 12/08/2026 23:16:50

@@ -1,0 +1,61 @@
+{
+  "source": "https://raw.githubusercontent.com/garythung/trashnet/master/data/dataset-resized.zip",
+  "seed": 42,
+  "split_fractions": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "total_images": 2527,
+  "class_counts": {
+    "cardboard": 403,
+    "glass": 501,
+    "metal": 410,
+    "paper": 594,
+    "plastic": 482,
+    "trash": 137
+  },
+  "class_percentages": {
+    "cardboard": 15.95,
+    "glass": 19.83,
+    "metal": 16.22,
+    "paper": 23.51,
+    "plastic": 19.07,
+    "trash": 5.42
+  },
+  "splits": {
+    "train": {
+      "total": 1768,
+      "per_class": {
+        "cardboard": 282,
+        "glass": 350,
+        "metal": 287,
+        "paper": 416,
+        "plastic": 337,
+        "trash": 96
+      }
+    },
+    "val": {
+      "total": 379,
+      "per_class": {
+        "cardboard": 61,
+        "glass": 75,
+        "metal": 61,
+        "paper": 89,
+        "plastic": 72,
+        "trash": 21
+      }
+    },
+    "test": {
+      "total": 380,
+      "per_class": {
+        "cardboard": 60,
+        "glass": 76,
+        "metal": 62,
+        "paper": 89,
+        "plastic": 73,
+        "trash": 20
+      }
+    }
+  }
+}

@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+
+{% block title %}About · Waste Classifier{% endblock %}
+
+{% block content %}
+<section class="intro">
+  <h1>About this project</h1>
+  <p class="lead">
+    This web app is the artefact of a final-year project investigating whether a
+    lightweight deep-learning model can recognise the material of household
+    waste from a photo, to help people put items in the right bin.
+  </p>
+</section>
+
+<div class="about-grid">
+  <section class="card prose" aria-labelledby="problem-heading">
+    <h2 id="problem-heading">The problem</h2>
+    <p>
+      Putting items in the wrong bin contaminates recycling, and badly
+      contaminated loads may be rejected and sent to landfill or incineration
+      instead. Many people are unsure what an item is made of or which bin it
+      belongs in. An image classifier that identifies the material from a single
+      photo could support better waste segregation at the point of disposal.
+    </p>
+  </section>
+
+  <section class="card prose" aria-labelledby="dataset-heading">
+    <h2 id="dataset-heading">Dataset</h2>
+    {% if performance and performance.dataset == "combined" %}
+    <p>
+      The model is trained on a <strong>combined dataset</strong> of 7,800 photos,
+      1,300 in each of six classes:
+      {% for name in class_names %}{{ name }}{% if loop.revindex == 2 %} and {% elif not loop.last %}, {% endif %}{% endfor %}.
+      It merges <strong>TrashNet</strong> (Thung &amp; Yang, 2016; studio photos),
+      <strong>RealWaste</strong> (real landfill photos) and a 12-class garbage dataset.
+      Near-duplicate photos were removed with perceptual hashing, so no photo
+      appears in both training and testing.
+    </p>
+    {% else %}
+    <p>
+      The model is trained on <strong>TrashNet</strong> (Thung &amp; Yang, 2016):
+      2,527 photos of single items on a plain white background, in six classes:
+      {% for name in class_names %}{{ name }}{% if loop.revindex == 2 %} and {% elif not loop.last %}, {% endif %}{% endfor %}.
+      The classes are imbalanced: paper makes up about 23.5% of the images but
+      trash only about 5.4%.
+    </p>
+    {% endif %}
+    <p>
+      The images are split into training, validation and held-out test sets
+      ({{ (split[0] * 100)|round|int }}% / {{ (split[1] * 100)|round|int }}% / {{ (split[2] * 100)|round|int }}%),
+      stratified so that each set keeps the same class proportions.
+    </p>
+  </section>
+</div>
+
+<section class="card prose" aria-labelledby="approach-heading">
+  <h2 id="approach-heading">Approach</h2>
+  <ol class="approach-list">
+    <li>
+      <strong>Transfer learning with MobileNetV2.</strong>
+      A MobileNetV2 network pre-trained on ImageNet is used as a feature
+      extractor, without its original classification layer. A new head is added
+      on top: global average pooling, dropout and a six-way softmax layer.
+      MobileNetV2 is small and fast, which suits a web app running on an
+      ordinary computer.
+    </li>
+    <li>
+      <strong>Two-stage training.</strong>
+      In stage 1 the pre-trained base is frozen and only the new head is
+      trained. In stage 2 the top part of the base is unfrozen and fine-tuned
+      with a much lower learning rate, so the ImageNet features adapt to waste
+      materials without being overwritten.
+    </li>
+    <li>
+      <strong>Class weighting.</strong>
+      Rarer classes such as trash are given more weight in the loss function, so
+      the model is not biased towards the most common classes.
+    </li>
+    <li>
+      <strong>Data augmentation.</strong>
+      Random rotation, brightness, zoom and flips are applied to the training
+      images. This helps the model cope with photos that are less tidy than
+      TrashNet's clean white backgrounds. These layers are only active during
+      training.
+    </li>
+    <li>
+      <strong>Early stopping.</strong>
+      Training stops when the validation loss no longer improves, and the
+      weights from the best epoch are restored.
+    </li>
+  </ol>
+  <h3>How this app makes a prediction</h3>
+  <p>
+    The uploaded photo is turned the right way up (using its EXIF data),
+    converted to RGB and resized to {{ img_size }} × {{ img_size }} pixels. A
+    scaling layer inside the model prepares the pixel values for MobileNetV2,
+    and the softmax output gives a probability for each class. If the highest
+    probability is below {{ threshold_percent }}%, the app warns that the model
+    is not sure.
+  </p>
+</section>
+
+<section class="card" id="performance" aria-labelledby="performance-heading">
+  <h2 id="performance-heading">Model performance</h2>
+
+  {% if performance %}
+  <p>
+    Results on the held-out test set{% if performance.n_test is not none %} of {{ performance.n_test }} images{% endif %},
+    which the model never saw during training.
+  </p>
+
+  <dl class="metric-grid">
+    <div class="metric">
+      <dt>Test accuracy</dt>
+      <dd>{{ performance.test_accuracy|percent }}</dd>
+    </div>
+    <div class="metric">
+      <dt>Macro F1</dt>
+      <dd>{{ performance.macro_f1|decimal }}</dd>
+    </div>
+    <div class="metric">
+      <dt>Weighted F1</dt>
+      <dd>{{ performance.weighted_f1|decimal }}</dd>
+    </div>
+    <div class="metric">
+      <dt>Test loss</dt>
+      <dd>{{ performance.test_loss|decimal(3) }}</dd>
+    </div>
+  </dl>
+
+  <dl class="details-list">
+    {% if performance.n_train is not none and performance.n_val is not none %}
+    <div><dt>Images (train / validation / test)</dt>
+      <dd>{{ performance.n_train }} / {{ performance.n_val }} / {{ performance.n_test if performance.n_test is not none else '—' }}</dd></div>
+    {% endif %}
+    {% if performance.stage1_epochs is not none and performance.stage2_epochs is not none %}
+    <div><dt>Epochs (stage 1 + stage 2)</dt>
+      <dd>{{ performance.stage1_epochs }} + {{ performance.stage2_epochs }}</dd></div>
+    {% endif %}
+    {% if performance.train_time_minutes is not none %}
+    <div><dt>Training time</dt><dd>{{ performance.train_time_minutes|decimal(1) }} minutes</dd></div>
+    {% endif %}
+    {% if performance.trained_on %}
+    <div><dt>Trained on</dt><dd>{{ performance.trained_on }}</dd></div>
+    {% endif %}
+    {% if performance.tensorflow_version %}
+    <div><dt>TensorFlow version</dt><dd>{{ performance.tensorflow_version }}</dd></div>
+    {% endif %}
+  </dl>
+
+  {% if performance.per_class %}
+  <h3>Results for each class</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <caption class="visually-hidden">Precision, recall, F1 score and number of test images for each class</caption>
+      <thead>
+        <tr>
+          <th scope="col">Class</th>
+          <th scope="col">Precision</th>
+          <th scope="col">Recall</th>
+          <th scope="col">F1 score</th>
+          <th scope="col">Test images</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in performance.per_class %}
+        <tr>
+          <th scope="row">{{ row.name|capitalize }}</th>
+          <td>{{ row.precision|decimal }}</td>
+          <td>{{ row.recall|decimal }}</td>
+          <td>{{ row.f1|decimal }}</td>
+          <td>{{ row.support if row.support is not none else '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  {% else %}
+  <div class="notice notice-info">
+    <p class="notice-title">Results not available yet</p>
+    <p>
+      The performance figures will appear here once the model has been trained
+      and evaluated. Run <code>src/train.py</code> and then
+      <code>src/evaluate.py</code> to create them.
+    </p>
+  </div>
+  {% endif %}
+
+  {% if 'confusion_matrix.png' in images %}
+  <h3>Confusion matrix</h3>
+  <figure class="chart">
+    <img src="{{ url_for('result_image', filename='confusion_matrix.png', v=images['confusion_matrix.png']) }}"
+         alt="Confusion matrix for the test set. Each row is the true class and each column the predicted class; the diagonal shows correct predictions.">
+    <figcaption>Rows show the true class and columns the predicted class. Numbers off the diagonal are mistakes.</figcaption>
+  </figure>
+  {% endif %}
+
+  {% if performance and performance.confusion_matrix %}
+  <details class="matrix-details">
+    <summary>Show the confusion matrix as a table</summary>
+    <div class="table-wrap">
+      <table class="data-table matrix-table">
+        <caption class="visually-hidden">Confusion matrix: rows are true classes, columns are predicted classes</caption>
+        <thead>
+          <tr>
+            <td></td>
+            {% for name in class_names %}<th scope="col">{{ name|capitalize }}</th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in performance.confusion_matrix %}
+          {% set row_index = loop.index0 %}
+          <tr>
+            <th scope="row">{{ class_names[row_index]|capitalize }}</th>
+            {% for count in row %}
+            <td{% if loop.index0 == row_index %} class="is-diagonal"{% endif %}>{{ count }}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  {% endif %}
+
+  {% if 'training_curves.png' in images %}
+  <h3>Training curves</h3>
+  <figure class="chart">
+    <img src="{{ url_for('result_image', filename='training_curves.png', v=images['training_curves.png']) }}"
+         alt="Training and validation accuracy and loss for each epoch across both training stages.">
+    <figcaption>Accuracy and loss on the training and validation sets during stage 1 and stage 2.</figcaption>
+  </figure>
+  {% endif %}
+
+  {% if 'misclassified_examples.png' in images %}
+  <h3>Examples the model got wrong</h3>
+  <figure class="chart">
+    <img src="{{ url_for('result_image', filename='misclassified_examples.png', v=images['misclassified_examples.png']) }}"
+         alt="A grid of test images the model misclassified, each labelled with its true and predicted class.">
+    <figcaption>Test images the model misclassified, labelled with the true and predicted class. These show where the model still struggles.</figcaption>
+  </figure>
+  {% endif %}
+</section>
+
+<section class="card prose" aria-labelledby="scope-heading">
+  <h2 id="scope-heading">Scope and limitations</h2>
+  <ul>
+    <li>The model only knows the six TrashNet classes; anything else will be forced into one of them.</li>
+    <li>TrashNet photos show one item on a white background, so cluttered or poorly lit photos are harder for the model.</li>
+    <li>The project covers software only: there is no smart-bin or other hardware integration.</li>
+    <li>Predictions are guidance only. Recycling rules differ between councils, so always check local advice.</li>
+  </ul>
+</section>
+{% endblock %}

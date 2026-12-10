@@ -1,0 +1,933 @@
+/* ==========================================================================
+   Waste Classifier - stylesheet
+   A light theme with a green "eco" accent. Colours, spacing and corner radii
+   are defined once as custom properties so they can be changed in one place.
+   All colour pairs used for text meet WCAG AA contrast (4.5:1 or better).
+   ========================================================================== */
+
+:root {
+  --green-800: #145a35;      /* hover/pressed state for the accent */
+  --green-700: #1d7547;      /* main accent: 5.6:1 contrast on white */
+  --green-100: #e2f2e8;
+  --green-50: #f2f9f4;
+
+  --ink: #1b2a21;            /* body text */
+  --muted: #4b5c52;          /* secondary text: 6.8:1 on white */
+  --border: #d4e2d8;
+  --surface: #ffffff;
+  --page: #f4f8f5;
+
+  --amber-bg: #fff6da;
+  --amber-border: #e0ad2f;
+  --amber-ink: #563f00;
+  --red-bg: #fdeeee;
+  --red-border: #e3a0a0;
+  --red-ink: #8a1b1b;
+  --blue-bg: #edf4fb;
+  --blue-border: #a9c6e4;
+  --blue-ink: #1d3f63;
+
+  --radius: 14px;
+  --radius-small: 8px;
+  --shadow: 0 1px 2px rgba(20, 60, 38, 0.06), 0 8px 24px rgba(20, 60, 38, 0.07);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+
+/* --------------------------------------------------------------------------
+   Base elements
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin: 0 0 0.6em;
+}
+
+h1 {
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.3rem;
+}
+
+h3 {
+  font-size: 1.05rem;
+  margin-top: 1.6em;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--green-700);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--green-800);
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  background: var(--green-50);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.05em 0.35em;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* A clearly visible focus ring for keyboard users on every interactive element. */
+:focus-visible {
+  outline: 3px solid var(--green-700);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------
+   Utilities
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Hides content visually but keeps it available to screen readers. */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.small {
+  font-size: 0.9rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: var(--green-700);
+  color: #fff;
+  border-radius: var(--radius-small);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Header, navigation and footer
+   -------------------------------------------------------------------------- */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--ink);
+}
+
+.brand-logo {
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.brand-subtitle {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.site-nav ul {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  display: block;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  background: var(--green-50);
+  color: var(--green-800);
+}
+
+.site-nav a[aria-current="page"] {
+  background: var(--green-100);
+  color: var(--green-800);
+}
+
+main {
+  flex: 1;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+.site-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+  padding: 1.25rem 0;
+}
+
+/* --------------------------------------------------------------------------
+   Shared building blocks: intro, cards, buttons and notices
+   -------------------------------------------------------------------------- */
+.intro {
+  max-width: 46rem;
+  margin-bottom: 1.75rem;
+}
+
+.lead {
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.class-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.class-chips li {
+  padding: 0.2rem 0.75rem;
+  background: var(--green-100);
+  color: var(--green-800);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+.step-number {
+  display: inline-grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: var(--green-700);
+  color: #fff;
+  font-size: 0.9rem;
+  vertical-align: 0.1em;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.9rem;
+  padding: 0.6rem 1.4rem;
+  border: 2px solid var(--green-700);
+  border-radius: var(--radius-small);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.btn-primary {
+  background: var(--green-700);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--green-800);
+  border-color: var(--green-800);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--green-700);
+}
+
+.btn-secondary:hover {
+  background: var(--green-50);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* A small spinning circle shown inside the Classify button while waiting. */
+.btn.is-loading::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.notice {
+  border: 1px solid;
+  border-left-width: 5px;
+  border-radius: var(--radius-small);
+  padding: 0.85rem 1rem;
+  margin: 0 0 1.25rem;
+}
+
+.notice p {
+  margin: 0 0 0.35em;
+}
+
+.notice p:last-child {
+  margin-bottom: 0;
+}
+
+.notice-title {
+  font-weight: 700;
+}
+
+.notice-error {
+  background: var(--red-bg);
+  border-color: var(--red-border);
+  color: var(--red-ink);
+}
+
+.notice-warning {
+  background: var(--amber-bg);
+  border-color: var(--amber-border);
+  color: var(--amber-ink);
+}
+
+.notice-info {
+  background: var(--blue-bg);
+  border-color: var(--blue-border);
+  color: var(--blue-ink);
+}
+
+/* --------------------------------------------------------------------------
+   Home page: upload card
+   -------------------------------------------------------------------------- */
+.classifier {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.classifier .card {
+  margin-bottom: 0;
+}
+
+.dropzone {
+  position: relative;
+  border: 2px dashed #9dbfaa;
+  border-radius: var(--radius);
+  background: var(--green-50);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.dropzone:hover,
+.dropzone.is-dragover {
+  border-color: var(--green-700);
+  background: var(--green-100);
+}
+
+/* The real file input is hidden, so the focus ring is drawn on the drop zone. */
+.dropzone:focus-within {
+  outline: 3px solid var(--green-700);
+  outline-offset: 3px;
+}
+
+/* Stops the drop zone flickering as a dragged file passes over its children. */
+.dropzone.is-dragover * {
+  pointer-events: none;
+}
+
+.dropzone-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 2.25rem 1rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.dropzone.has-file .dropzone-label {
+  padding: 1.1rem 1rem;
+}
+
+.dropzone-icon {
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-bottom: 0.4rem;
+  color: var(--green-700);
+}
+
+.dropzone.has-file .dropzone-icon {
+  display: none;
+}
+
+.dropzone-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.link-text {
+  color: var(--green-700);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.dropzone-hint {
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* The "Take a photo" button only makes sense on phones and tablets. */
+.camera-option {
+  display: none;
+  margin-top: 1rem;
+}
+
+.camera-option label {
+  width: 100%;
+}
+
+.camera-option:focus-within label {
+  outline: 3px solid var(--green-700);
+  outline-offset: 3px;
+}
+
+@media (pointer: coarse) {
+  .camera-option {
+    display: block;
+  }
+}
+
+.preview {
+  margin: 1.25rem 0 0;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--page);
+  text-align: center;
+}
+
+.preview img {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: var(--radius-small);
+}
+
+.preview figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+#form-error {
+  margin: 1.25rem 0 0;
+}
+
+.form-actions {
+  margin-top: 1.25rem;
+}
+
+.form-actions .btn {
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Home page: result card
+   -------------------------------------------------------------------------- */
+.result-placeholder {
+  padding: 2rem 1rem;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-align: center;
+}
+
+.result-placeholder p:last-child {
+  margin-bottom: 0;
+}
+
+.result-label {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.result-class {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--green-800);
+}
+
+.result-class:focus {
+  outline: none;
+}
+
+.result-confidence {
+  display: inline-block;
+  margin: 0.5rem 0 1.25rem;
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  background: var(--green-100);
+  color: var(--green-800);
+  font-weight: 600;
+}
+
+.tip {
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-small);
+  background: var(--green-50);
+  border: 1px solid var(--border);
+}
+
+.tip h3 {
+  margin-top: 0;
+  margin-bottom: 0.35em;
+}
+
+.tip p {
+  margin-bottom: 0.5em;
+}
+
+.tip p:last-child {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+/* One row per class: name, bar and percentage. */
+.probability-list {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.probability-item {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr 3.8rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.3rem 0;
+}
+
+.probability-name {
+  font-weight: 600;
+}
+
+.probability-track {
+  height: 0.75rem;
+  border-radius: 999px;
+  background: #e5eee8;
+  overflow: hidden;
+}
+
+.probability-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #8fbf9f;
+  transform-origin: left center;
+  animation: grow 0.6s ease-out;
+}
+
+.probability-item.is-predicted .probability-fill {
+  background: var(--green-700);
+}
+
+.probability-item.is-predicted .probability-name,
+.probability-item.is-predicted .probability-value {
+  color: var(--green-800);
+  font-weight: 700;
+}
+
+.probability-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   About page
+   -------------------------------------------------------------------------- */
+.about-grid {
+  display: grid;
+  gap: 0 1.5rem;
+}
+
+.prose ul,
+.approach-list {
+  margin: 0 0 1em;
+  padding-left: 1.3rem;
+}
+
+.prose li {
+  margin-bottom: 0.6em;
+}
+
+.approach-list li::marker {
+  color: var(--green-700);
+  font-weight: 700;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.metric {
+  padding: 1rem;
+  border-radius: var(--radius-small);
+  background: var(--green-50);
+  border: 1px solid var(--border);
+}
+
+.metric dt {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.metric dd {
+  margin: 0.15rem 0 0;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--green-800);
+  font-variant-numeric: tabular-nums;
+}
+
+.details-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.5rem 1.5rem;
+  margin: 0 0 1rem;
+}
+
+.details-list dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.details-list dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Wide tables scroll sideways on small screens instead of breaking the layout. */
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.data-table th:first-child {
+  text-align: left;
+}
+
+.data-table thead th {
+  background: var(--green-50);
+  font-size: 0.875rem;
+}
+
+.data-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.matrix-table td.is-diagonal {
+  background: var(--green-100);
+  font-weight: 700;
+  color: var(--green-800);
+}
+
+.matrix-details {
+  margin-bottom: 1rem;
+}
+
+.matrix-details summary {
+  cursor: pointer;
+  color: var(--green-700);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.chart {
+  margin: 0 0 1.5rem;
+}
+
+.chart img {
+  display: block;
+  margin: 0 auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: #fff;
+}
+
+.chart figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Larger screens
+   -------------------------------------------------------------------------- */
+@media (min-width: 860px) {
+  .classifier {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .card {
+    padding: 1.75rem 2rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Small phones
+   -------------------------------------------------------------------------- */
+@media (max-width: 420px) {
+  .card {
+    padding: 1.25rem 1rem;
+  }
+
+  .brand-subtitle {
+    font-size: 0.8rem;
+  }
+
+  .probability-item {
+    grid-template-columns: 5.5rem 1fr 3.5rem;
+    gap: 0.5rem;
+  }
+}
+
+/* Respect the user's operating-system setting to reduce motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Grad-CAM explanation ("Show what the model looked at")
+   -------------------------------------------------------------------------- */
+.explain-option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 0.6rem;
+  margin: 1rem 0;
+}
+
+.explain-option input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--green-700);
+}
+
+.explain-option label {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.explain-option p {
+  grid-column: 2;
+  margin: 0.2rem 0 0;
+}
+
+.explanation {
+  margin: 1.25rem 0;
+}
+
+.explanation-images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.explanation-images figure {
+  margin: 0;
+}
+
+.explanation-images img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  /* Stretched to a square exactly like the 224 x 224 image the model sees,
+     so the photo and the heat map line up. */
+  object-fit: fill;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+}
+
+.explanation-images figcaption {
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Very narrow phones: stack the two pictures. */
+@media (max-width: 360px) {
+  .explanation-images {
+    grid-template-columns: 1fr;
+  }
+}
