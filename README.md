@@ -1,12 +1,40 @@
 # AI-Based Waste Classification System
 
-**BSc (Hons) Information Technology, Final Year Project (CIS017-3)**
+**Saad Amir (2544871)** · BSc (Hons) Information Technology · University of Bedfordshire
+Final Year Project (CIS017-3) · Supervisor: Huzefa Ali
 
 An image classifier that sorts a photo of a waste item into one of six categories
 (**cardboard, glass, metal, paper, plastic, trash**), with a web interface that shows the
-predicted category, a confidence score and a disposal tip. It uses **transfer learning with
-MobileNetV2**, a lightweight convolutional neural network pre-trained on ImageNet and fine-tuned
-on the **TrashNet** dataset (2,527 images).
+predicted category, a confidence score, a disposal tip and a heat map of where the model looked.
+It uses **transfer learning with MobileNetV2**, fine-tuned on a de-duplicated combined dataset of
+7,800 images (TrashNet + RealWaste landfill photos + a 12-class garbage set). It runs on an
+ordinary CPU, with no GPU needed.
+
+![Web app](docs/screenshot_home.png)
+
+## Quick start (Windows)
+
+1. Download this repository (**Code → Download ZIP**) and unzip it.
+2. Double-click **`START_HERE.bat`**. The first run installs everything (needs Python 3.12 and
+   internet, about 5–10 minutes). After that it starts in seconds.
+3. The browser opens **http://127.0.0.1:5000**. Upload a photo; there are 12 test photos to try in
+   [`sample_photos/`](sample_photos/).
+
+Mac/Linux and other commands: see [`HOW_TO_RUN.txt`](HOW_TO_RUN.txt).
+
+## Results (final model, held-out test set of 1,170 images)
+
+| Measure | Result |
+|---|---|
+| Accuracy | **86.4%** (95% CI 84.3–88.3%) |
+| Macro F1 | **0.864** |
+| Real landfill photos (RealWaste) | 80.0% (first TrashNet-only model: 44.3%) |
+| CNN trained from scratch, same data | 43.6% |
+| Prediction time / model size | ~12 ms per photo on a 6-core CPU / 23.3 MB |
+| Training | 57 min on CPU, peak 2.8 GB RAM |
+
+Full metrics, confusion matrix and charts are in [`results/combined/`](results/combined/).
+The trained model is [`models/combined/waste_classifier.keras`](models/combined/).
 
 This README is also the **user guide** for the artefact.
 

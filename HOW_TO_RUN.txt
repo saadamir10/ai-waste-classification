@@ -1,0 +1,36 @@
+AI-Based Waste Classification System - Saad Amir (2544871)
+==========================================================
+
+WINDOWS (easiest)
+  1. Unzip the folder.
+  2. Double-click START_HERE.bat.
+     - First time: it installs the required packages (needs internet, about 5-10 minutes).
+     - After that it starts in a few seconds.
+  3. Your browser opens http://127.0.0.1:5000 (or type it in).
+  4. Upload a photo (try the ones in sample_photos\). Tick "Show what the model looked at"
+     for the Grad-CAM heat map. The About page shows the test results and charts.
+  5. To stop, close the black window.
+
+  Needs Python 3.12 (https://www.python.org/downloads/). No GPU and no internet needed after setup.
+
+MAC / LINUX
+  cd WasteClassifier
+  python3.12 -m venv .venv
+  source .venv/bin/activate
+  pip install -r requirements.txt
+  python app/app.py            then open http://127.0.0.1:5000
+
+OTHER THINGS YOU CAN RUN (inside the environment)
+  python -m pytest                                        71 automated tests
+  python src/predict.py sample_photos --model models/combined/waste_classifier.keras
+                                                          classify a folder from the command line
+  python src/evaluate.py --dataset combined               re-run the evaluation (needs the dataset zip
+                                                          unzipped into data\combined\)
+
+WHAT IS WHERE
+  models/combined/waste_classifier.keras   the final trained model (v2, 86.4% test accuracy)
+  models/waste_classifier.keras            the first model (v1, TrashNet only)
+  results/combined/                        metrics, confusion matrix, training curves, resource use
+  src/                                     dataset builder, training, evaluation, Grad-CAM
+  app/                                     the Flask web application
+  README.md                                full user guide
